@@ -28,11 +28,13 @@ window.SharagaVK = (function () {
   async function init() {
     if (!bridge || window.__noVKBridge) {
       console.info('[Шарага] VK Bridge не найден — локальный режим (localStorage).');
+      try { document.documentElement.classList.remove('vk-app'); } catch (e) {}
       return { isVK: false };
     }
     try {
       await withTimeout(bridge.send('VKWebAppInit'), 3000);
       isVK = true;
+      try { document.documentElement.classList.add('vk-app'); } catch (e) {}
       console.info('[Шарага] VKWebAppInit ok — запущено внутри ВКонтакте.');
       // Мягкая тема под тёплый интерфейс (не критично, если не поддержится)
       try {
@@ -43,6 +45,7 @@ window.SharagaVK = (function () {
       } catch (e) { /* необязательно */ }
     } catch (e) {
       isVK = false;
+      try { document.documentElement.classList.remove('vk-app'); } catch (e) {}
       console.info('[Шарага] VKWebAppInit не ответил — локальный режим.');
     }
     return { isVK: isVK };

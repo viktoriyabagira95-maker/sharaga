@@ -30,7 +30,9 @@
 
 html, body {
   margin: 0; padding: 0;
-  height: 100%;
+  width: 100vw; height: 100%;
+  height: 100dvh;
+  overflow-x: hidden;
   font-family: 'Russo One', 'Arial Black', Arial, sans-serif;
   color: var(--ink);
   background: #3a2313;
@@ -41,9 +43,14 @@ html, body {
 
 .app {
   position: relative;
-  width: 100%; height: 100%;
+  width: 100vw; height: 100vh;
+  height: 100dvh;
   overflow: hidden;
-  /* Главные safe-отступы: капсула ВК сверху и слева не перекрывает интерфейс */
+  /* В обычном браузере — без рамок и отступов, на весь экран */
+  padding: 0;
+}
+/* Внутри ВКонтакте — safe-отступы под капсулу × и ••• */
+html.vk-app .app {
   padding-top: var(--safe-top);
   padding-left: var(--safe-left);
   padding-right: 10px;
@@ -54,12 +61,17 @@ html, body {
     linear-gradient(180deg, #7a4a22 0%, #5d3418 55%, #4a2711 100%);
 }
 
-.screen {
-  position: absolute;
+/* Внутри ВКонтакте — safe-отступы экрана под капсулу */
+html.vk-app .screen {
   top: var(--safe-top);
   right: 10px;
   bottom: var(--safe-bottom);
   left: var(--safe-left);
+}
+
+.screen {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -540,13 +552,20 @@ html, body {
 /* ---------- Горизонтальный экран (телефон лежит боком) ---------- */
 @media (orientation: landscape) and (max-height: 560px) {
   .screen { flex-direction: column; }
-  .game-title { font-size: 34px; letter-spacing: 2px; }
+  .game-title { font-size: clamp(26px, 9vh, 38px); letter-spacing: 2px; }
+  .game-subtitle { font-size: clamp(12px, 3vh, 16px); }
   .home-title-wrap { margin-top: 0; }
-  .home-char { height: clamp(120px, 18vh, 170px); }
-  .home-menu { flex-direction: row; align-items: stretch; }
-  .home-menu .btn-big { font-size: 14px; padding: 10px 12px; }
-  .home-menu-row { flex-direction: column; }
-  .btn-big { font-size: 15px; padding: 10px 12px; }
+  .topbar { padding: 2px 0 6px 0; gap: 6px; }
+  .stat-chip { padding: 3px 10px 3px 7px; font-size: 12px; }
+  .home-stage { min-height: 0; }
+  .home-char { height: clamp(90px, 22vh, 150px); }
+  .home-center { padding: 0 clamp(70px, 15vw, 150px); }
+  .bubble-home { width: min(220px, 70%); }
+  .home-menu { flex-direction: row; align-items: stretch; gap: 6px; padding: 4px 10px 2px; }
+  .home-menu .btn-big { font-size: 13px; padding: 8px 10px; }
+  .home-menu-row { flex-direction: column; gap: 6px; }
+  .btn-big { font-size: 14px; padding: 8px 10px; }
+  .btn-ico { width: 30px; height: 30px; }
 
   .quiz-mid { min-height: 70px; }
   .prepod-quiz { height: clamp(100px, 26vh, 170px); }
@@ -972,10 +991,15 @@ html, body {
   .shop-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; }
   .doll-area { min-height: 300px; }
   /* Компактная сцена персонажей на телефоне */
-  .home-stage { min-height: 130px; }
+  .home-stage { min-height: 110px; }
   .home-center { padding: 0 clamp(60px, 14vw, 120px); }
-  .home-char { height: clamp(120px, 18vh, 170px); }
+  .home-char { height: clamp(105px, 20vh, 160px); }
   .bubble-home { width: min(190px, 78%); }
+  .home-menu { gap: 8px; padding: 6px 12px 4px; }
+  .home-menu .btn-big { padding: 11px 12px; }
+  .btn-ico { width: 36px; height: 36px; }
+  .topbar { padding: 4px 0 8px 0; gap: 6px; }
+  .stat-chip { padding: 4px 10px 4px 7px; font-size: 13px; }
 }
 
 /* ---- Бустеры ---- */
