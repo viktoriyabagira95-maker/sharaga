@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Шарага — викторина</title>
+<link rel="icon" href="assets/icon_sharaga.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app" class="app">
+
+  <!-- ===== ГЛАВНЫЙ ЭКРАН ===== -->
+  <section id="screen-home" class="screen">
+    <header class="topbar">
+      <div class="stat-chip" id="chip-rank" title="Звание">
+        <span class="chip-ico">🎓</span><span id="rank-text">Первокурсник</span>
+      </div>
+      <div class="stat-chip chip-coin" id="chip-coins" title="Стипендия">
+        <span class="chip-ico"><img class="chip-img" src="assets/booster_4_cut.png" alt="🪙"></span><span id="coins-text">0</span>
+      </div>
+      <div class="stat-chip" id="chip-rep" title="Репутация">
+        <span class="chip-ico"><img class="chip-img" src="assets/booster_6_cut.png" alt="🏅"></span><span id="rep-text">0</span>
+      </div>
+      <div class="stat-chip" id="chip-hints" title="Подсказки">
+        <span class="chip-ico"><img class="chip-img" src="assets/gadget_1_cut.png" alt="подсказки"></span><span id="hints-text">3</span>
+      </div>
+    </header>
+
+    <div class="home-panel">
+      <div class="home-stage">
+        <img src="assets/prepod_cut.png" alt="Препод" class="home-char home-char-left" draggable="false">
+        <div class="home-center">
+          <h1 class="game-title">ШАРАГА</h1>
+          <div class="game-subtitle">викторина для отчаянных студентов</div>
+          <div class="bubble bubble-home" id="home-say">Ну что, готовы хвосты сдавать?</div>
+        </div>
+        <img src="assets/enemy_nerd_cut.png" alt="Староста" class="home-char home-char-right" draggable="false">
+      </div>
+
+      <div class="home-menu">
+      <button class="btn btn-big btn-green" id="btn-map"><img class="btn-ico" src="assets/weapon_3_cut.png" alt=""><span>Учёба <span class="btn-note">(Карта уровней)</span></span></button>
+      <div class="home-menu-row">
+        <button class="btn btn-big btn-orange" id="btn-infinite"><img class="btn-ico" src="assets/booster_3_cut.png" alt=""><span>Бесконечная сессия<span class="btn-sub" id="record-line">Рекорд: 0</span></span></button>
+        <button class="btn btn-big btn-blue" id="btn-daily"><img class="btn-ico" src="assets/booster_2_cut.png" alt=""><span>Зачёт дня<span class="btn-sub" id="daily-line">10 вопросов</span></span></button>
+      </div>
+      <div class="home-menu-row">
+        <button class="btn btn-big btn-brown" id="btn-wardrobe"><img class="btn-ico" id="ico-wardrobe" src="assets/skin_3_cut.png" alt=""><span>Гардероб<br><span class="btn-note">и Арсенал</span></span></button>
+        <button class="btn btn-big btn-red" id="btn-duel"><img class="btn-ico" src="assets/weapon_5_cut.png" alt=""><span>Разборки<br><span class="btn-note">(Дуэль на знаниях)</span></span></button>
+      </div>
+      <button class="btn btn-gold hidden" id="btn-prestige">🎓 Пойти на Второе высшее!</button>
+      <button class="btn btn-gold btn-big" id="btn-ad-coins"><img class="btn-ico" src="assets/booster_4_cut.png" alt=""><span>+150 Стипендии за рекламу</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== КАРТА УРОВНЕЙ ===== -->
+  <section id="screen-map" class="screen hidden">
+    <header class="topbar">
+      <button class="btn btn-back" id="btn-back-home">◀ Назад</button>
+      <div class="stat-chip chip-coin"><span class="chip-ico"><img class="chip-img" src="assets/booster_4_cut.png" alt="🪙"></span><span class="map-coins">0</span></div>
+    </header>
+    <h2 class="map-title">Карта уровней</h2>
+    <div id="prestige-banner"></div>
+    <div id="map-locations" class="map-locations"></div>
+  </section>
+
+  <!-- ===== ЭКРАН ВИКТОРИНЫ ===== -->
+  <section id="screen-quiz" class="screen screen-quiz hidden">
+    <header class="topbar topbar-quiz">
+      <button class="btn btn-back" id="btn-quit-quiz">✖ Выйти</button>
+      <div class="quiz-progress" id="quiz-progress">1/5</div>
+      <div class="stat-chip chip-coin quiz-coins"><span class="chip-ico"><img class="chip-img" src="assets/booster_4_cut.png" alt="🪙"></span><span class="quiz-coins-num">0</span></div>
+    </header>
+
+    <div class="board-wrap">
+      <div class="chalkboard">
+        <div class="chalk-question" id="chalk-question">Вопрос…</div>
+      </div>
+    </div>
+
+    <div class="quiz-mid">
+      <div class="prepod-quiz-wrap">
+        <img src="assets/prepod_cut.png" alt="Препод" class="prepod-quiz" draggable="false">
+        <div class="bubble bubble-quiz" id="quiz-say">Отвечай, не тяни!</div>
+      </div>
+      <div class="percent-panel hidden" id="percent-panel"></div>
+    </div>
+
+    <div class="answers" id="answers"></div>
+
+    <div class="hints-bar">
+      <button class="hint-btn" id="hint-spora" title="Убирает 2 неверных ответа">
+        <span class="hint-ico">🧷</span><span class="hint-name">Шпора в рукаве</span><span class="hint-cnt">×3</span>
+      </button>
+      <button class="hint-btn" id="hint-otlichnik" title="Показывает проценты голосов студентов">
+        <span class="hint-ico">🤓</span><span class="hint-name">Списать у отличника</span><span class="hint-cnt">×3</span>
+      </button>
+      <button class="hint-btn" id="hint-starosta" title="Засчитывает вопрос автоматически">
+        <span class="hint-ico">📞</span><span class="hint-name">Звонок старосте</span><span class="hint-cnt">×3</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== ГАРДЕРОБ И АРСЕНАЛ (разворот тетради) ===== -->
+  <section id="screen-wardrobe" class="screen hidden">
+    <header class="topbar">
+      <button class="btn btn-back" id="btn-back-wardrobe">◀ Назад</button>
+      <div class="stat-chip chip-coin"><span class="chip-ico"><img class="chip-img" src="assets/booster_4_cut.png" alt="🪙"></span><span class="map-coins">0</span></div>
+      <div class="stat-chip"><span class="chip-ico"><img class="chip-img" src="assets/booster_6_cut.png" alt="🏅"></span><span id="rep-text-wardrobe">0</span></div>
+    </header>
+    <div class="notebook">
+      <div class="spring" aria-hidden="true"></div>
+
+      <!-- ЛЕВАЯ СТРАНИЦА: персонаж и инвентарь -->
+      <div class="page page-left">
+        <div class="nb-player-top">
+          <div class="nb-level" id="nb-level">1 ур. · Первокурсник</div>
+          <div class="nb-hp">
+            <div class="nb-hp-bar"><div class="nb-hp-fill" id="nb-hp-fill"></div></div>
+            <div class="nb-hp-text" id="nb-hp-text">50 HP</div>
+          </div>
+          <div class="nb-stats" id="nb-stats"></div>
+        </div>
+
+        <div class="doll-area" id="doll-area">
+          <div class="eq-col">
+            <button class="eq-cell" id="eq-costume" title="Костюм">
+              <span class="eq-ico" id="eq-ico-costume">👕</span>
+              <span class="eq-badge" id="eq-badge-costume"></span>
+              <span class="eq-label">Костюм</span>
+            </button>
+            <button class="eq-cell" id="eq-gadget" title="Гаджет">
+              <span class="eq-ico" id="eq-ico-gadget">📝</span>
+              <span class="eq-badge" id="eq-badge-gadget"></span>
+              <span class="eq-label">Гаджет</span>
+            </button>
+            <button class="eq-cell" id="eq-combat" title="Бустер I (Боевой)">
+              <span class="eq-ico empty" id="eq-ico-combat">+</span>
+              <span class="eq-badge" id="eq-badge-combat">Пусто</span>
+              <span class="eq-label">Бустер I</span>
+            </button>
+          </div>
+          <div class="doll-stage" id="doll-container"></div>
+          <div class="eq-col">
+            <button class="eq-cell" id="eq-weapon" title="Оружие">
+              <span class="eq-ico" id="eq-ico-weapon">✈️</span>
+              <span class="eq-badge" id="eq-badge-weapon"></span>
+              <span class="eq-label">Оружие</span>
+            </button>
+            <button class="eq-cell" id="eq-snack" title="Перекус">
+              <span class="eq-ico" id="eq-ico-snack">🍵</span>
+              <span class="eq-badge" id="eq-badge-snack"></span>
+              <span class="eq-label">Перекус</span>
+            </button>
+            <button class="eq-cell" id="eq-farm" title="Бустер II (Фарм/Удача)">
+              <span class="eq-ico empty" id="eq-ico-farm">+</span>
+              <span class="eq-badge" id="eq-badge-farm">Пусто</span>
+              <span class="eq-label">Бустер II</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ПРАВАЯ СТРАНИЦА: МАГАЗИН -->
+      <div class="page page-right">
+        <div class="shop-title">🛒 МАГАЗИН</div>
+        <div class="shop-preview" id="shop-preview"></div>
+        <div class="shop-tabs" id="shop-tabs"></div>
+        <div class="shop-grid" id="shop-grid"></div>
+        <div class="shop-pages" id="shop-pages"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== РАЗБОРКИ (ДУЭЛЬ) ===== -->
+  <section id="screen-duel" class="screen screen-quiz hidden">
+    <header class="topbar topbar-quiz">
+      <button class="btn btn-back" id="btn-quit-duel">🏃 Свалить</button>
+      <div class="quiz-progress" id="duel-round">Раунд 1</div>
+    </header>
+    <div id="combo-stick" class="combo-stick hidden">🔥 СЕРИЯ</div>
+    <div class="arena" id="arena">
+      <div class="fighter" id="fighter-player">
+        <div class="hp-wrap">
+          <div class="hp-bar"><div class="hp-fill hp-player" id="hp-player"></div></div>
+          <div class="hp-num" id="hp-player-num"></div>
+        </div>
+        <div class="doll-holder" id="doll-player">
+          <div class="fighter-doll" id="fighter-doll"></div>
+        </div>
+        <div class="fighter-name">Ты</div>
+      </div>
+      <div class="vs-badge">VS</div>
+      <div class="fighter fighter-enemy" id="fighter-enemy">
+        <div class="hp-wrap">
+          <div class="hp-bar"><div class="hp-fill hp-enemy" id="hp-enemy"></div></div>
+          <div class="hp-num" id="hp-enemy-num"></div>
+        </div>
+        <div class="doll-holder" id="doll-enemy">
+          <img src="assets/enemy_nerd_cut.png" alt="Соперник" class="fighter-img" id="img-enemy" draggable="false">
+        </div>
+        <div class="fighter-name" id="name-enemy"></div>
+      </div>
+    </div>
+    <div class="board-wrap">
+      <div class="chalkboard duel-board">
+        <div class="timer-wrap"><div class="timer-fill" id="timer-fill"></div></div>
+        <div class="chalk-question" id="duel-question"></div>
+      </div>
+    </div>
+    <div class="answers" id="duel-answers"></div>
+  </section>
+
+  <!-- ===== МОДАЛКА РЕЗУЛЬТАТА ===== -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-sticker" id="modal-sticker">
+      <h3 class="modal-title" id="modal-title">Результат</h3>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- VK Bridge: официальный скрипт с CDN; при локальном запуске тихо падает в localStorage -->
+<script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"
+        onerror="window.__noVKBridge=true"></script>
+<script src="js/vk.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
