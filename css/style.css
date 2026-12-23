@@ -65,9 +65,14 @@ html, body {
 }
 .screen.hidden, .hidden { display: none !important; }
 
+/* Битва и Гардероб: всё помещается в 100dvh — без общей прокрутки */
+#screen-duel, #screen-wardrobe { overflow: hidden; }
+
 /* ---------- Верхняя панель статусов ---------- */
 /* В ВКонтакте капсула (× и •••) сверху слева — сдвигаем только плашки статусов */
 html.vk-app .topbar { padding-left: 60px; }
+html.vk-app .topbar-quiz { padding-left: 60px; }
+html.vk-app #screen-wardrobe .topbar { padding-left: 60px; }
 .topbar {
   display: flex; gap: 8px; align-items: center;
   flex-wrap: wrap;
@@ -369,14 +374,14 @@ html.vk-app .topbar { padding-left: 60px; }
   background: url('../assets/bg_class.jpg') center / cover no-repeat;
   background-color: #6d5a3a;
 }
-.topbar-quiz { background: rgba(58,35,19,.85); border-radius: 12px; padding: 6px 10px; }
+.topbar-quiz { background: rgba(58,35,19,.85); border-radius: 12px; padding: clamp(3px, 1dvh, 6px) 10px; }
 .quiz-progress {
   flex: 1; text-align: center; color: var(--gold);
   font-size: 16px; text-shadow: 1px 2px 0 rgba(0,0,0,.6);
 }
 .quiz-coins-num { color: #5a3a00; }
 
-.board-wrap { flex: 0 0 auto; padding-top: 8px; }
+.board-wrap { flex: 0 0 auto; padding-top: clamp(2px, 1dvh, 8px); }
 .chalkboard {
   background:
     radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.05), transparent 60%),
@@ -446,21 +451,21 @@ html.vk-app .topbar { padding-left: 60px; }
 
 .answers {
   flex: 0 0 auto;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-  padding-top: 4px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(4px, 1dvh, 8px);
+  padding-top: clamp(2px, .8dvh, 4px);
 }
 .answer-btn {
   font-family: inherit; font-size: clamp(12px, 3.4vw, 15px);
   border: 3px solid #24130a;
   border-radius: 10px 16px 10px 16px / 16px 10px 16px 10px;
-  padding: 12px 8px;
+  padding: clamp(6px, 1.4dvh, 12px) 8px;
   cursor: pointer;
   background-color: #f5e6c0; /* тёплый пергамент/мел с фактурой */
   color: #4a2c12; text-shadow: none;
   box-shadow: 0 6px 0 #24130a, inset 0 0 0 1px rgba(255,255,255,.35);
   position: relative;
   overflow: hidden;
-  line-height: 1.2; min-height: 56px;
+  line-height: 1.2; min-height: clamp(40px, 8dvh, 56px);
   transition: transform .07s cubic-bezier(.34,1.56,.64,1), filter .15s;
 }
 .answer-btn:active { transform: translateY(6px); box-shadow: 0 0 0 #24130a, inset 0 3px 8px rgba(0,0,0,.18); }
@@ -583,7 +588,8 @@ html.vk-app .topbar { padding-left: 60px; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   position: relative;
-  margin: 4px 0 16px 0;
+  margin: clamp(2px, .8dvh, 4px) 0 clamp(4px, 1.6dvh, 16px) 0;
+  min-height: 0;
   border-radius: 14px;
   box-shadow: 0 6px 0 #24130a, 0 10px 22px rgba(0,0,0,.45);
 }
@@ -591,9 +597,9 @@ html.vk-app .topbar { padding-left: 60px; }
   background:
     repeating-linear-gradient(0deg, transparent 0 27px, rgba(120,160,190,.25) 27px 28px),
     linear-gradient(180deg, #fffdf4, #faf3dc);
-  padding: 12px;
+  padding: clamp(6px, 1.4dvh, 12px);
   min-height: 0;
-  display: flex; flex-direction: column; gap: 8px;
+  display: flex; flex-direction: column; gap: clamp(4px, 1dvh, 8px);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -641,8 +647,8 @@ html.vk-app .topbar { padding-left: 60px; }
 
 .doll-area {
   position: relative;
-  flex: 0 0 auto;
-  height: 430px;               /* ровно высота куклы: % слотов = % анатомии */
+  flex: 1 1 auto;
+  min-height: 180px;           /* тянется на всю свободную высоту страницы */
   display: flex; align-items: stretch; justify-content: center;
   gap: 8px;
   margin: 0 auto;
@@ -666,7 +672,7 @@ html.vk-app .topbar { padding-left: 60px; }
 
 .eq-col {
   display: flex; flex-direction: column; justify-content: space-between;
-  gap: 8px;
+  gap: clamp(4px, 1dvh, 8px);
   flex: 1 1 0;      /* строго равная ширина колонок — кукла ровно по центру */
   min-width: 0;
   max-width: 110px;
@@ -676,6 +682,7 @@ html.vk-app .topbar { padding-left: 60px; }
   gap: 2px;
   width: 100%; max-width: 96px;
   aspect-ratio: 1 / 1;
+  max-height: clamp(64px, 12.5dvh, 96px);
   border: 3px solid #24130a; border-radius: 14px;
   background-color: #f4e3b8;
   box-shadow: 0 4px 0 #24130a, inset 0 2px 0 rgba(255,255,255,.6);
@@ -684,9 +691,9 @@ html.vk-app .topbar { padding-left: 60px; }
   transition: transform .05s;
 }
 .eq-cell:active { transform: translateY(3px); box-shadow: 0 2px 0 #24130a; }
-.eq-ico { font-size: 26px; line-height: 1; }
+.eq-ico { font-size: clamp(20px, 3.4dvh, 26px); line-height: 1; }
 .eq-ico.empty { opacity: .35; }
-.eq-ico img { width: 40px; height: 40px; object-fit: contain; display: block; }
+.eq-ico img { width: clamp(28px, 6dvh, 40px); height: clamp(28px, 6dvh, 40px); object-fit: contain; display: block; }
 .eq-badge {
   font-size: 9px; font-weight: 700; color: #4a2c12;
   background: rgba(255,255,255,.55); border-radius: 6px;
@@ -715,14 +722,14 @@ html.vk-app .topbar { padding-left: 60px; }
     radial-gradient(circle at 30% 20%, rgba(255,255,255,.5), transparent 55%),
     linear-gradient(180deg, #f7e3ae, #e3bf7c);
   box-shadow: inset 0 2px 0 rgba(255,255,255,.5), 0 3px 0 #24130a;
-  padding: 8px 10px;
-  display: flex; flex-direction: column; align-items: center; gap: 5px;
-  min-height: 128px;
+  padding: clamp(4px, 1dvh, 8px) 10px;
+  display: flex; flex-direction: column; align-items: center; gap: clamp(3px, .8dvh, 5px);
+  min-height: clamp(88px, 16dvh, 128px);
   justify-content: center;
 }
 .sp-ico { line-height: 1; }
-.sp-ico .item-illustration { width: 88px; height: 95px; display: block; margin: 0 auto; filter: drop-shadow(1px 3px 2px rgba(0,0,0,.3)); }
-.sp-ico .item-illustration-skin { width: 82px; height: 95px; object-fit: contain; display: block; margin: 0 auto; }
+.sp-ico .item-illustration { width: auto; max-width: 100%; height: clamp(64px, 13dvh, 95px); display: block; margin: 0 auto; filter: drop-shadow(1px 3px 2px rgba(0,0,0,.3)); }
+.sp-ico .item-illustration-skin { width: auto; max-width: 100%; height: clamp(64px, 13dvh, 95px); object-fit: contain; display: block; margin: 0 auto; }
 .sp-name { font-size: 13px; font-weight: 700; color: #33210f; text-align: center; line-height: 1.15; }
 .sp-badges { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
 .sp-actions { display: flex; gap: 6px; align-items: center; }
@@ -752,7 +759,7 @@ html.vk-app .topbar { padding-left: 60px; }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(2, 1fr);
-  gap: 7px;
+  gap: clamp(4px, 1dvh, 7px);
 }
 .shop-card {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
@@ -762,7 +769,7 @@ html.vk-app .topbar { padding-left: 60px; }
   background-color: #f7ecd0;
   box-shadow: 0 3px 0 #24130a;
   transition: transform .05s;
-  min-height: 74px;
+  min-height: 0;
   position: relative;
 }
 .shop-card:active { transform: translateY(3px); box-shadow: 0 0 0 #24130a; }
@@ -770,8 +777,8 @@ html.vk-app .topbar { padding-left: 60px; }
 .shop-card.worn { border-color: #1d7a33; background-color: #cdefad; }
 .shop-card.locked { filter: grayscale(.9); opacity: .8; }
 .sc-ico-lg { line-height: 1.1; }
-.sc-ico-lg .item-illustration { width: auto; max-width: 100%; height: 64px; max-height: 64px; display: block; margin: 0 auto; object-fit: contain; }
-.sc-ico-lg .item-illustration-skin { width: auto; max-width: 100%; height: 64px; max-height: 64px; display: block; margin: 0 auto; object-fit: contain; }
+.sc-ico-lg .item-illustration { width: auto; max-width: 100%; height: clamp(44px, 8.5dvh, 64px); max-height: clamp(44px, 8.5dvh, 64px); display: block; margin: 0 auto; object-fit: contain; }
+.sc-ico-lg .item-illustration-skin { width: auto; max-width: 100%; height: clamp(44px, 8.5dvh, 64px); max-height: clamp(44px, 8.5dvh, 64px); display: block; margin: 0 auto; object-fit: contain; }
 .sc-name { font-size: 9px; line-height: 1.1; color: #33210f; text-align: center; font-weight: 700; }
 .sc-price { font-family: 'Caveat', cursive; font-weight: 700; font-size: 13px; color: #6b4520; }
 .sc-lock {
@@ -812,11 +819,11 @@ html.vk-app .topbar { padding-left: 60px; }
    РАЗБОРКИ (ДУЭЛЬ)
    ============================================================ */
 .arena {
-  flex: 0 0 auto;
+  flex: 1 1 auto;
+  min-height: 0;
   position: relative;
   display: flex; align-items: flex-end; justify-content: center;
-  padding: 4px 6px 0 6px;
-  min-height: 150px;
+  padding: clamp(2px, .8dvh, 4px) 6px 0 6px;
   overflow: hidden;
 }
 .fighter {
@@ -838,7 +845,7 @@ html.vk-app .topbar { padding-left: 60px; }
 /* Герой крупным планом: та же масштабная голова, что у соперника, низ обрезан */
 #fighter-player .fighter-doll .doll-stage {
   aspect-ratio: auto !important;
-  height: clamp(185px, 27vh, 225px);
+  height: clamp(120px, 26dvh, 225px);
   width: 100%;
   overflow: hidden;
 }
@@ -852,7 +859,7 @@ html.vk-app .topbar { padding-left: 60px; }
 }
 .fighter-img {
   display: block;
-  height: clamp(135px, 30vh, 225px);
+  height: clamp(105px, 28dvh, 225px);
   width: auto;
   object-fit: contain;
   object-position: bottom;
@@ -870,7 +877,7 @@ html.vk-app .topbar { padding-left: 60px; }
   animation: sway 4s ease-in-out infinite;
 }
 
-.hp-wrap { width: 100%; text-align: center; margin-bottom: 14px; } /* отступ HP над макушкой */
+.hp-wrap { width: 100%; text-align: center; margin-bottom: clamp(6px, 1.6dvh, 14px); } /* отступ HP над макушкой */
 .hp-bar {
   width: 100%; height: 14px;
   background: #3a2313;
@@ -935,7 +942,7 @@ html.vk-app .topbar { padding-left: 60px; }
 }
 .dmg-float.crit { color: #ff5a3c; font-size: 30px; }
 
-.duel-board { min-height: 118px; padding: 10px 14px 14px 14px; }
+.duel-board { min-height: clamp(64px, 13dvh, 118px); padding: 8px 14px clamp(8px, 1.6dvh, 14px) 14px; }
 .timer-wrap {
   position: absolute; top: 0; left: 0; right: 0;
   height: 6px;
@@ -957,11 +964,11 @@ html.vk-app .topbar { padding-left: 60px; }
   .notebook { grid-template-columns: 1fr 1fr; }
   .page { padding: 8px 10px; gap: 5px; }
   .page-left { padding-right: 22px; }
-  .doll-area { height: 250px; }
-  #fighter-player .fighter-doll .doll-stage { height: clamp(150px, 21vh, 185px); }
-  .fighter-img { height: clamp(110px, 22vh, 185px); }
+  .doll-area { flex: 1 1 auto; height: auto; min-height: 0; }
+  #fighter-player .fighter-doll .doll-stage { height: clamp(110px, 24dvh, 185px); }
+  .fighter-img { height: clamp(90px, 26dvh, 185px); }
   .hp-wrap { margin-bottom: 10px; }
-  .duel-board { min-height: 90px; }
+  .duel-board { min-height: clamp(56px, 12dvh, 90px); }
   .shop-grid { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); }
   .shop-preview { min-height: 92px; }
   .sp-ico .item-illustration { width: 60px; height: 60px; }
