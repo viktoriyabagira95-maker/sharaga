@@ -40,7 +40,8 @@ window.SharagaVK = (function () {
       try {
         bridge.send('VKWebAppSetViewSettings', {
           status_bar_style: 'light',
-          action_bar_color: '#5d3418'
+          action_bar_color: '#1e140c',
+          navigation_bar_color: '#1e140c'
         });
       } catch (e) { /* необязательно */ }
     } catch (e) {

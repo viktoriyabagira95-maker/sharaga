@@ -37,38 +37,23 @@ html, body {
   color: var(--ink);
   background: #3a2313;
   overflow: hidden;
+  overscroll-behavior: none;
   user-select: none;
   -webkit-user-select: none;
-}
+  position: fixed;
+  width: 100%;
 
 .app {
-  position: relative;
+  position: fixed;
+  top: 0; left: 0;
   width: 100vw; height: 100vh;
   height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
   /* В обычном браузере — без рамок и отступов, на весь экран */
   padding: 0;
 }
-/* Внутри ВКонтакте — safe-отступы под капсулу × и ••• */
-html.vk-app .app {
-  padding-top: var(--safe-top);
-  padding-left: var(--safe-left);
-  padding-right: 10px;
-  padding-bottom: var(--safe-bottom);
-  background:
-    repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 2px, transparent 2px 90px),
-    repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 22px),
-    linear-gradient(180deg, #7a4a22 0%, #5d3418 55%, #4a2711 100%);
-}
-
-/* Внутри ВКонтакте — safe-отступы экрана под капсулу */
-html.vk-app .screen {
-  top: var(--safe-top);
-  right: 10px;
-  bottom: var(--safe-bottom);
-  left: var(--safe-left);
-}
-
+/* Приложение всегда на весь экран — без рамок и отступов, в ВК тоже */
 .screen {
   position: absolute;
   top: 0; right: 0; bottom: 0; left: 0;
@@ -81,6 +66,8 @@ html.vk-app .screen {
 .screen.hidden, .hidden { display: none !important; }
 
 /* ---------- Верхняя панель статусов ---------- */
+/* В ВКонтакте капсула (× и •••) сверху слева — сдвигаем только плашки статусов */
+html.vk-app .topbar { padding-left: 60px; }
 .topbar {
   display: flex; gap: 8px; align-items: center;
   flex-wrap: wrap;
@@ -215,6 +202,7 @@ html.vk-app .screen {
 }
 
 #screen-home {
+  overflow: hidden;
   background:
     linear-gradient(180deg, rgba(28,14,4,.78) 0%, rgba(28,14,4,.22) 26%, rgba(28,14,4,.22) 60%, rgba(24,11,3,.82) 100%),
     url('../assets/bg_corridor.jpg') center / cover no-repeat;
@@ -232,7 +220,7 @@ html.vk-app .screen {
 }
 .home-stage {
   flex: 1 1 auto;
-  min-height: 170px;
+  min-height: clamp(100px, 16vh, 170px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -287,7 +275,7 @@ html.vk-app .screen {
   background: var(--paper);
   border: 3px solid #5a3a1a;
   border-radius: 10px;
-  padding: 10px 14px;
+  padding: clamp(6px, 1.2vh, 10px) 14px;
   font-family: 'Caveat', cursive;
   font-weight: 700;
   font-size: clamp(16px, 4.4vw, 22px);
@@ -311,8 +299,8 @@ html.vk-app .screen {
 
 .home-menu {
   flex: 0 0 auto;
-  display: flex; flex-direction: column; gap: 10px;
-  padding: 8px 14px 4px;
+  display: flex; flex-direction: column; gap: clamp(6px, 1.4vh, 10px);
+  padding: clamp(4px, 1vh, 8px) 14px clamp(2px, .6vh, 4px);
   width: 100%;
 }
 .home-menu-row { display: flex; gap: 10px; }
